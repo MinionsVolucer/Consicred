@@ -587,6 +587,11 @@ select:focus {
   align-items: stretch;
 }
 
+.steps .section-heading,
+.steps-list li {
+  text-align: center;
+}
+
 .steps-media img {
   min-height: 100%;
 }
