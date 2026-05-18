@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const STORAGE_KEY = "consicred:cookie-consent:v4";
+const STORAGE_KEY = "consicred:cookie-consent:v5";
 const CONSENT_VALUES = ["accepted", "rejected"];
 
 export default function CookieBanner() {
