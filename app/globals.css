@@ -1338,6 +1338,33 @@ details p {
     padding-top: 72px;
   }
 
+  .solutions {
+    overflow: hidden;
+  }
+
+  .solution-grid {
+    width: calc(100% + 24px);
+    margin-right: -24px;
+    display: flex;
+    grid-template-columns: none;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .solution-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .solution-card {
+    flex: 0 0 min(82vw, 286px);
+    min-height: 280px;
+    scroll-snap-align: start;
+  }
+
   .feature-band {
     margin-top: 72px;
     padding-block: 54px;
