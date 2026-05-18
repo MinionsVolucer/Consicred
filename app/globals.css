@@ -161,10 +161,12 @@ img {
   border-radius: 6px;
   color: var(--plum);
   white-space: nowrap;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
 .dropdown-menu a:hover {
-  background: var(--pink-50);
+  color: var(--white);
+  background: var(--pink-500);
 }
 
 .nav-cta {
@@ -976,6 +978,8 @@ details p {
 
 .legal-hero {
   max-width: 980px;
+  padding-top: 52px;
+  padding-bottom: 8px;
   grid-template-columns: 1fr;
 }
 
@@ -995,6 +999,11 @@ details p {
   line-height: 1.75;
   overflow-wrap: break-word;
   animation: pageRise 0.75s ease 0.22s both;
+}
+
+.legal-hero .topic-copy p:not(.eyebrow) {
+  margin-top: 12px;
+  margin-bottom: 0;
 }
 
 .topic-copy .eyebrow {
