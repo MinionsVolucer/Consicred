@@ -2,18 +2,16 @@
 
 import { useEffect, useState } from "react";
 
-const STORAGE_KEY = "consicred:cookie-consent:v3";
+const STORAGE_KEY = "consicred:cookie-consent:v4";
 const CONSENT_VALUES = ["accepted", "rejected"];
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(true);
-  const [hasChoice, setHasChoice] = useState(false);
 
   useEffect(() => {
     try {
       if (CONSENT_VALUES.includes(localStorage.getItem(STORAGE_KEY))) {
         setVisible(false);
-        setHasChoice(true);
       }
     } catch {
       setVisible(true);
@@ -24,7 +22,6 @@ export default function CookieBanner() {
     try {
       localStorage.setItem(STORAGE_KEY, value);
     } catch {}
-    setHasChoice(true);
     setVisible(false);
   }
 
@@ -48,11 +45,6 @@ export default function CookieBanner() {
             </button>
           </div>
         </div>
-      ) : null}
-      {hasChoice && !visible ? (
-        <button className="cookie-manage" type="button" onClick={() => setVisible(true)}>
-          Cookies
-        </button>
       ) : null}
     </>
   );
