@@ -24,15 +24,15 @@ const institutional = [
   ["Parceiros", "/parceiros"],
 ];
 
-function Dropdown({ label, items }) {
+function Dropdown({ label, items, open, onToggle, onNavigate }) {
   return (
-    <div className="dropdown">
-      <button type="button">
+    <div className={`dropdown ${open ? "is-open" : ""}`}>
+      <button type="button" aria-expanded={open} onClick={onToggle}>
         {label} <span aria-hidden="true">▾</span>
       </button>
       <div className="dropdown-menu">
         {items.map(([itemLabel, href]) => (
-          <Link href={href} key={href}>
+          <Link href={href} key={href} onClick={onNavigate}>
             {itemLabel}
           </Link>
         ))}
@@ -43,7 +43,13 @@ function Dropdown({ label, items }) {
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
   const pathname = usePathname();
+
+  const closeMenu = () => {
+    setOpen(false);
+    setOpenDropdown(null);
+  };
 
   return (
     <header className="site-header" id="topo">
@@ -57,21 +63,42 @@ export default function Header() {
           aria-label="Abrir menu"
           aria-expanded={open}
           aria-controls="menu"
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => {
+            setOpen((value) => !value);
+            setOpenDropdown(null);
+          }}
         >
           <span />
           <span />
           <span />
         </button>
-        <div className={`menu ${open ? "is-open" : ""}`} id="menu" onClick={() => setOpen(false)}>
-          <Link className={pathname === "/" ? "active" : ""} href="/">
+        <div className={`menu ${open ? "is-open" : ""}`} id="menu">
+          <Link className={pathname === "/" ? "active" : ""} href="/" onClick={closeMenu}>
             Home
           </Link>
-          <Dropdown label="Produtos" items={products} />
-          <Dropdown label="Legal" items={legal} />
-          <Dropdown label="Institucional" items={institutional} />
-          <Link href="/contato">Contato</Link>
-          <Link href="/chat">Chat</Link>
+          <Dropdown
+            label="Produtos"
+            items={products}
+            open={openDropdown === "products"}
+            onToggle={() => setOpenDropdown((value) => (value === "products" ? null : "products"))}
+            onNavigate={closeMenu}
+          />
+          <Dropdown
+            label="Legal"
+            items={legal}
+            open={openDropdown === "legal"}
+            onToggle={() => setOpenDropdown((value) => (value === "legal" ? null : "legal"))}
+            onNavigate={closeMenu}
+          />
+          <Dropdown
+            label="Institucional"
+            items={institutional}
+            open={openDropdown === "institutional"}
+            onToggle={() => setOpenDropdown((value) => (value === "institutional" ? null : "institutional"))}
+            onNavigate={closeMenu}
+          />
+          <Link href="/contato" onClick={closeMenu}>Contato</Link>
+          <Link href="/chat" onClick={closeMenu}>Chat</Link>
         </div>
       </nav>
     </header>
