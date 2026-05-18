@@ -30,7 +30,7 @@ export default function CookieBanner() {
 
   return (
     <div className="cookie-banner is-visible" role="dialog" aria-label="Aviso de cookies">
-      <div>
+      <div className="cookie-copy">
         <strong>Usamos cookies</strong>
         <p>
           Utilizamos cookies para melhorar sua experiência, analisar navegação e manter o site
@@ -38,11 +38,8 @@ export default function CookieBanner() {
         </p>
       </div>
       <div className="cookie-actions">
-        <button className="button ghost cookie-reject" type="button" onClick={() => dismiss("rejected")}>
-          Rejeitar
-        </button>
         <button className="button primary cookie-accept" type="button" onClick={() => dismiss("accepted")}>
-          Aceitar cookies
+          Aceitar
         </button>
       </div>
     </div>
