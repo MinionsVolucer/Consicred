@@ -2,16 +2,16 @@
 
 import { useEffect, useState } from "react";
 
-const STORAGE_KEY = "consicred:cookie-consent";
-const CONSENT_VERSION = "2026-05-18";
+const STORAGE_KEY = "consicred:cookie-consent:v2";
+const CONSENT_VERSION = "accepted";
 
 export default function CookieBanner() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     try {
-      if (localStorage.getItem(STORAGE_KEY) !== CONSENT_VERSION) {
-        setVisible(true);
+      if (localStorage.getItem(STORAGE_KEY) === CONSENT_VERSION) {
+        setVisible(false);
       }
     } catch {
       setVisible(true);
