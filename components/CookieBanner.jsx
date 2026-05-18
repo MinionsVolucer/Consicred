@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "consicred:cookie-consent";
+const CONSENT_VERSION = "2026-05-18";
 
 export default function CookieBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     try {
-      if (!localStorage.getItem(STORAGE_KEY)) {
+      if (localStorage.getItem(STORAGE_KEY) !== CONSENT_VERSION) {
         setVisible(true);
       }
     } catch {
@@ -17,9 +18,9 @@ export default function CookieBanner() {
     }
   }, []);
 
-  function dismiss(value) {
+  function dismiss() {
     try {
-      localStorage.setItem(STORAGE_KEY, value);
+      localStorage.setItem(STORAGE_KEY, CONSENT_VERSION);
     } catch {}
     setVisible(false);
   }
@@ -38,7 +39,7 @@ export default function CookieBanner() {
         </p>
       </div>
       <div className="cookie-actions">
-        <button className="button primary cookie-accept" type="button" onClick={() => dismiss("accepted")}>
+        <button className="button primary cookie-accept" type="button" onClick={dismiss}>
           Aceitar
         </button>
       </div>
