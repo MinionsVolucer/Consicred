@@ -969,6 +969,11 @@ details p {
   align-items: center;
 }
 
+.legal-hero {
+  max-width: 980px;
+  grid-template-columns: 1fr;
+}
+
 .topic-copy h1 {
   margin: 0;
   color: var(--plum);

@@ -32,7 +32,7 @@ export default async function TopicPage({ params }) {
 
   return (
     <main className="subpage-main topic-page">
-      <section className="topic-hero">
+      <section className={topic ? "topic-hero" : "topic-hero legal-hero"}>
         <div className="topic-copy">
           <p className="eyebrow">{topic ? page.group : "Legal"}</p>
           <h1>{page.title}</h1>
@@ -43,9 +43,11 @@ export default async function TopicPage({ params }) {
             </Link>
           ) : null}
         </div>
-        <div className="topic-image">
-          <Image src={page.image} alt={`${page.title} Consicred`} width={760} height={520} priority />
-        </div>
+        {topic ? (
+          <div className="topic-image">
+            <Image src={page.image} alt={`${page.title} Consicred`} width={760} height={520} priority />
+          </div>
+        ) : null}
       </section>
 
       {topic ? <TopicContent page={page} /> : <LegalContent page={page} />}
