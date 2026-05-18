@@ -1152,6 +1152,12 @@ details p {
     transition: color 0.2s ease, background 0.2s ease;
   }
 
+  .dropdown:hover button,
+  .dropdown:focus-within button {
+    color: var(--plum);
+    background: var(--pink-50);
+  }
+
   .dropdown.is-open button {
     color: var(--white);
     background: var(--pink-500);
@@ -1179,7 +1185,25 @@ details p {
     transition: max-height 0.28s ease, padding 0.28s ease, opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
   }
 
+  .dropdown:hover .dropdown-menu,
+  .dropdown:focus-within .dropdown-menu {
+    max-height: 0;
+    padding: 0 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+  }
+
   .dropdown.is-open .dropdown-menu {
+    max-height: 260px;
+    padding: 8px;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown.is-open:hover .dropdown-menu,
+  .dropdown.is-open:focus-within .dropdown-menu {
     max-height: 260px;
     padding: 8px;
     opacity: 1;

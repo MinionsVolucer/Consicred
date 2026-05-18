@@ -63,9 +63,10 @@ export default function Header() {
           aria-label="Abrir menu"
           aria-expanded={open}
           aria-controls="menu"
-          onClick={() => {
+          onClick={(event) => {
             setOpen((value) => !value);
             setOpenDropdown(null);
+            event.currentTarget.blur();
           }}
         >
           <span />
