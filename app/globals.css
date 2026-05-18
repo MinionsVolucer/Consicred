@@ -942,6 +942,24 @@ details p {
   box-shadow: none;
 }
 
+.cookie-manage {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 9998;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--pink-100);
+  border-radius: 999px;
+  color: var(--plum);
+  background: var(--white);
+  box-shadow: 0 10px 28px rgba(98, 18, 67, 0.12);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
 .topic-page {
   background:
     linear-gradient(180deg, rgba(255, 241, 247, 0.65), rgba(255, 250, 252, 0) 360px),
@@ -1405,5 +1423,10 @@ details p {
 
   .cookie-notice-actions .button {
     width: 100%;
+  }
+
+  .cookie-manage {
+    left: 12px;
+    bottom: 12px;
   }
 }
