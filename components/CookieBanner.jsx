@@ -30,15 +30,15 @@ export default function CookieBanner() {
   }
 
   return (
-    <div className="cookie-banner is-visible" role="dialog" aria-label="Aviso de cookies">
-      <div className="cookie-copy">
-        <strong>Usamos cookies</strong>
-        <p>
+    <div className="cookie-notice" role="dialog" aria-label="Aviso de cookies">
+      <div className="cookie-notice-copy">
+        <strong className="cookie-notice-title">Usamos cookies</strong>
+        <p className="cookie-notice-text">
           Utilizamos cookies para melhorar sua experiência, analisar navegação e manter o site
           funcionando corretamente.
         </p>
       </div>
-      <div className="cookie-actions">
+      <div className="cookie-notice-actions">
         <button className="button primary cookie-accept" type="button" onClick={dismiss}>
           Aceitar
         </button>

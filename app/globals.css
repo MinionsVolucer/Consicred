@@ -738,6 +738,18 @@ details p {
   }
 }
 
+@keyframes cookieNoticeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .hero-actions .button.primary {
   animation: floatSoft 4s ease-in-out infinite;
 }
@@ -875,60 +887,51 @@ details p {
   box-shadow: var(--shadow);
 }
 
-.cookie-banner {
+.cookie-notice {
   position: fixed;
   right: 24px;
   bottom: 24px;
   z-index: 9999;
-  width: min(440px, calc(100% - 48px));
+  width: min(560px, calc(100% - 48px));
   padding: 20px;
   display: flex;
-  flex-direction: column;
-  gap: 18px;
-  align-items: stretch;
-  opacity: 0;
-  transform: translateY(18px);
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
   color: var(--plum);
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 8px;
   box-shadow: var(--shadow);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  animation: cookieNoticeIn 0.28s ease both;
 }
 
-.cookie-banner.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.cookie-banner strong {
+.cookie-notice-title {
   display: block;
   margin-bottom: 6px;
   color: var(--plum);
   font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
-.cookie-banner p {
+.cookie-notice-text {
   margin: 0;
   color: var(--muted);
+  font-size: 0.95rem;
   line-height: 1.5;
 }
 
-.cookie-actions {
+.cookie-notice-actions {
   display: flex;
+  flex-shrink: 0;
   justify-content: flex-end;
 }
 
-.cookie-actions .button {
+.cookie-notice-actions .button {
   min-height: 44px;
   width: auto;
   min-width: 128px;
-}
-
-.cookie-actions .ghost {
-  color: var(--plum);
-  background: var(--pink-50);
-  border: 1px solid var(--pink-100);
 }
 
 .topic-page {
@@ -1378,19 +1381,21 @@ details p {
     justify-items: center;
   }
 
-  .cookie-banner {
+  .cookie-notice {
     left: 12px;
     right: 12px;
     bottom: 12px;
     width: auto;
     padding: 18px;
+    display: grid;
+    gap: 14px;
   }
 
-  .cookie-actions {
+  .cookie-notice-actions {
     display: flex;
   }
 
-  .cookie-actions .button {
+  .cookie-notice-actions .button {
     width: 100%;
   }
 }
